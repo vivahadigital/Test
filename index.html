@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+<meta name="description" content="Wedding Invitation">
+
+<!-- ============================================================
+     VIVAHA DIGITAL — MASTER INVITATION TEMPLATE
+     ============================================================
+     HOW TO USE THIS FILE FOR A NEW CUSTOMER:
+     1. Copy this whole "invitation-template" folder into the
+        new customer's repo / folder.
+     2. Open this file and edit ONLY the CONFIG object below
+        (search for "EDIT BELOW").
+     3. Put the couple's photos inside /assets/ using the same
+        filenames referenced in CONFIG, or update the paths.
+     4. Nothing else in this file needs to change per customer.
+
+     PAGE FLOW (matches what was asked for):
+       1. Cover        — names + date/time in brief + open button
+       2. Couple        — photos, names, qualifications
+       3. Invitation    — the full invitation wording
+       4. Functions     — wedding + reception details, countdown
+       5. Share & QR    — WhatsApp share + scannable QR code
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Tamil:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ivory:       #FBF4E6;
+    --ivory-card:  #FFFDF9;
+    --maroon:      #7A1F2B;
+    --maroon-deep: #591420;
+    --gold:        #C9A24B;
+    --gold-soft:   #E6D3A3;
+    --green:       #2F4F3E;
+    --ink:         #2B1A14;
+    --ink-soft:    #6b5a4d;
+
+    --font-display: 'Cormorant Garamond', serif;
+    --font-tamil:   'Noto Serif Tamil', serif;
+    --font-body:    'EB Garamond', serif;
+    --font-ui:      'Assistant', sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page{
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--ivory-card);
+    box-shadow: 0 0 60px rgba(89,20,32,0.08);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.is-visible{ opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity: 1; transform: none; transition: none; }
+    *{ animation: none !important; }
+  }
+
+  /* ---------- music toggle (fixed, bottom-right, all pages) ---------- */
+  .music-btn{
+    position: fixed;
+    bottom: 18px; right: 18px;
+    z-index: 40;
+    width: 46px; height: 46px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,253,249,0.92);
+    border: 1px solid var(--gold-soft);
+    color: var(--maroon-deep);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(43,26,20,0.18);
+    backdrop-filter: blur(4px);
+  }
+  .music-btn svg{ width: 20px; height: 20px; }
+  .music-btn.playing{ animation: pulseRing 1.6s ease-in-out infinite; }
+  @keyframes pulseRing{ 0%,100%{ box-shadow: 0 4px 16px rgba(43,26,20,0.18);} 50%{ box-shadow: 0 4px 16px rgba(122,31,43,0.35);} }
+
+  /* ================= 1. COVER ================= */
+  .cover{
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 26px 64px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--maroon-deep);
+    background-image: linear-gradient(180deg, rgba(89,20,32,0.35), rgba(43,26,20,0.75));
+  }
+  .cover.has-photo{ background-blend-mode: multiply; }
+  .cover-inner{ position: relative; z-index: 2; color: var(--ivory-card); }
+  .cover-datetime{
+    font-family: var(--font-ui);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--gold-soft);
+    margin: 0 0 14px;
+    text-transform: uppercase;
+  }
+  .cover-names{
+    font-family: var(--font-display);
+    font-size: 34px;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .cover-names .qual{ font-size: 16px; vertical-align: 2px; opacity: 0.85; }
+  .cover-weds{
+    display: block;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--gold);
+    margin: 4px 0;
+  }
+  .cover-cta{
+    display: inline-block;
+    margin-top: 26px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ivory-card);
+    text-decoration: none;
+    border: 1px solid var(--gold-soft);
+    padding: 12px 26px;
+  }
+  .scroll-cue{
+    position: absolute;
+    bottom: 18px; left: 50%;
+    transform: translateX(-50%);
+    width: 18px; height: 18px;
+    border-right: 2px solid var(--gold-soft);
+    border-bottom: 2px solid var(--gold-soft);
+    transform: translateX(-50%) rotate(45deg);
+    animation: bob 1.8s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes bob{ 0%,100%{ margin-top:0; } 50%{ margin-top:8px; } }
+
+  /* ---------- shared section chrome ---------- */
+  .section{ padding: 44px 26px; }
+  .section-title{
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin: 0 0 24px;
+  }
+  .toran{ width: 100%; height: 40px; display: block; }
+
+  /* ================= 2. COUPLE ================= */
+  .tamil-headline{
+    font-family: var(--font-tamil);
+    font-size: 22px;
+    text-align: center;
+    color: var(--maroon-deep);
+    margin: 0 0 28px;
+  }
+  .couple-row{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .couple-figure{ text-align: center; }
+  .arch-photo{
+    width: 128px; height: 172px;
+    border-radius: 64px 64px 6px 6px;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(43,26,20,0.15);
+    background: var(--gold-soft);
+  }
+  .arch-photo img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .amp{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 30px;
+    color: var(--gold);
+    padding: 0 4px;
+  }
+  .couple-honorific{
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 16px 0 2px;
+  }
+  .couple-name{
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--maroon-deep);
+    margin: 0;
+  }
+  .couple-qual{
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 2px 0 0;
+  }
+
+  /* ================= 3. INVITATION ================= */
+  .invitation-section{
+    background-size: cover;
+    background-position: center;
+    background-color: var(--ivory);
+  }
+  .invite-card{
+    background: rgba(255,253,249,0.92);
+    border: 1px solid var(--gold-soft);
+    border-radius: 4px;
+    padding: 30px 22px;
+    text-align: center;
+    backdrop-filter: blur(2px);
+  }
+  .invite-text{
+    font-family: var(--font-tamil), var(--font-body);
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+  .invite-names{
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--maroon-deep);
+    margin: 4px 0;
+  }
+  .blessing{
+    text-align: center;
+    font-family: var(--font-body);
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-top: 18px;
+    line-height: 1.8;
+  }
+
+  /* ================= 4. FUNCTIONS ================= */
+  .events{ display: grid; gap: 18px; }
+  .event-card{
+    background: var(--ivory-card);
+    border-left: 3px solid var(--maroon);
+    border-radius: 2px;
+    padding: 22px;
+    box-shadow: 0 2px 14px rgba(43,26,20,0.06);
+  }
+  .event-name{
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--maroon-deep);
+    margin: 0 0 12px;
+  }
+  .event-row{
+    display: flex;
+    gap: 10px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .event-row .label{
+    flex: none;
+    width: 64px;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+  .map-btn{
+    display: inline-block;
+    margin-top: 12px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--maroon-deep);
+    text-decoration: none;
+    border: 1px solid var(--maroon-deep);
+    border-radius: 999px;
+    padding: 8px 18px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .map-btn:hover{ background: var(--maroon-deep); color: var(--ivory-card); }
+
+  .countdown{ display: flex; justify-content: center; gap: 14px; margin-top: 32px; }
+  .cd-unit{ text-align: center; min-width: 56px; }
+  .cd-num{ font-family: var(--font-display); font-size: 32px; font-weight: 600; color: var(--maroon-deep); line-height: 1; }
+  .cd-label{ font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
+
+  /* ================= 5. SHARE & QR ================= */
+  .share-wrap{ text-align: center; }
+  .share-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--maroon);
+    color: var(--ivory-card);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    padding: 12px 26px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(122,31,43,0.25);
+  }
+  .qr-wrap{ margin-top: 26px; }
+  .qr-wrap img{
+    width: 140px; height: 140px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 4px;
+    padding: 8px;
+    background: var(--ivory-card);
+  }
+  .qr-caption{
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .footer{
+    text-align: center;
+    padding: 30px 20px 80px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .footer .credit{ margin-top: 10px; opacity: 0.6; }
+  .footer .credit a{ color: var(--ink-soft); }
+
+  @media (max-width: 380px){
+    .cover-names{ font-size: 28px; }
+    .arch-photo{ width: 106px; height: 144px; border-radius: 53px 53px 6px 6px; }
+    .cd-num{ font-size: 26px; }
+    .cd-unit{ min-width: 46px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music">
+  <svg id="musicIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none">
+    <path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>
+  </svg>
+  <svg id="musicIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>
+    <line x1="3" y1="3" x2="21" y2="21"/>
+  </svg>
+</button>
+
+<div class="page">
+
+  <!-- ================= 1. COVER ================= -->
+  <section class="cover" id="cover">
+    <div class="cover-inner">
+      <p class="cover-datetime" id="coverDateTime"></p>
+      <h1 class="cover-names">
+        <span id="coverGroom"></span>
+        <span class="weds cover-weds">weds</span>
+        <span id="coverBride"></span>
+      </h1>
+      <a class="cover-cta" href="#couple" id="ctaButton">Wedding Invitation</a>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </section>
+
+  <!-- ================= 2. COUPLE ================= -->
+  <section class="section reveal" id="couple">
+    <p class="tamil-headline" id="tamilHeadline"></p>
+    <div class="couple-row">
+      <div class="couple-figure">
+        <div class="arch-photo"><img id="groomPhoto" alt=""></div>
+        <p class="couple-honorific" id="groomHonorific"></p>
+        <p class="couple-name" id="groomName"></p>
+        <p class="couple-qual" id="groomQual"></p>
+      </div>
+      <span class="amp">&amp;</span>
+      <div class="couple-figure">
+        <div class="arch-photo"><img id="bridePhoto" alt=""></div>
+        <p class="couple-honorific" id="brideHonorific"></p>
+        <p class="couple-name" id="brideName"></p>
+        <p class="couple-qual" id="brideQual"></p>
+      </div>
+    </div>
+  </section>
+
+  <svg class="toran reveal" viewBox="0 0 560 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="4" x2="560" y2="4" stroke="#C9A24B" stroke-width="1.5"/>
+    <g class="toran-leaves"></g>
+  </svg>
+
+  <!-- ================= 3. INVITATION ================= -->
+  <section class="section invitation-section reveal" id="invitation">
+    <p class="section-title">With Joy &amp; Blessings</p>
+    <div class="invite-card">
+      <p class="invite-text" id="inviteText"></p>
+      <p class="invite-names">
+        <span id="groomFullName2"></span> &amp; <span id="brideFullName2"></span>
+      </p>
+      <p class="blessing" id="blessingText"></p>
+    </div>
+  </section>
+
+  <svg class="toran reveal" viewBox="0 0 560 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="4" x2="560" y2="4" stroke="#C9A24B" stroke-width="1.5"/>
+    <g class="toran-leaves"></g>
+  </svg>
+
+  <!-- ================= 4. FUNCTIONS + COUNTDOWN ================= -->
+  <section class="section reveal" id="functions">
+    <p class="section-title">Function Details</p>
+    <div class="events">
+      <div class="event-card">
+        <h3 class="event-name" id="weddingEventName">Muhurtham</h3>
+        <div class="event-row"><span class="label">Date</span><span id="weddingDate"></span></div>
+        <div class="event-row"><span class="label">Time</span><span id="weddingTime"></span></div>
+        <div class="event-row"><span class="label">Venue</span><span id="weddingVenue"></span></div>
+        <a class="map-btn" id="weddingMapLink" href="#" target="_blank" rel="noopener">View on Map</a>
+      </div>
+      <div class="event-card">
+        <h3 class="event-name" id="receptionEventName">Reception</h3>
+        <div class="event-row"><span class="label">Date</span><span id="receptionDate"></span></div>
+        <div class="event-row"><span class="label">Time</span><span id="receptionTime"></span></div>
+        <div class="event-row"><span class="label">Venue</span><span id="receptionVenue"></span></div>
+        <a class="map-btn" id="receptionMapLink" href="#" target="_blank" rel="noopener">View on Map</a>
+      </div>
+    </div>
+    <div class="countdown">
+      <div class="cd-unit"><div class="cd-num" id="cdDays">00</div><div class="cd-label">Days</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cdHours">00</div><div class="cd-label">Hours</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cdMinutes">00</div><div class="cd-label">Mins</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cdSeconds">00</div><div class="cd-label">Secs</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. SHARE & QR ================= -->
+  <section class="section reveal share-wrap" id="share">
+    <a class="share-btn" id="shareBtn" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+    <div class="qr-wrap">
+      <img id="qrImage" alt="QR code linking to this invitation">
+      <p class="qr-caption">Scan to open this invitation</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p id="footerNames"></p>
+    <p class="credit">Made with love · <a href="#" id="shopLink">Vivaha Digital</a></p>
+  </footer>
+
+  <audio id="bgMusic" loop preload="none"></audio>
+</div>
+
+<script>
+/* ================================================================
+   EDIT BELOW — this is the ONLY block a new customer file needs.
+   ================================================================ */
+const CONFIG = {
+  // ---- couple ----
+  groomHonorific: "Chi.",
+  groomName: "A. Prasanth",
+  groomQualification: "B.Sc.",
+  brideHonorific: "Sow.",
+  brideName: "R. Divyalakshmi",
+  brideQualification: "B.B.A.",
+  groomPhoto: "assets/groom.jpg",
+  bridePhoto: "assets/bride.jpg",
+
+  // ---- cover (page 1) ----
+  // Optional full-bleed photo behind the names. Leave "" for a plain
+  // maroon-gold cover (still looks intentional without a photo).
+  coverBackground: "",
+  // Short line shown above the names — date + time in brief.
+  coverDateTimeLabel: "13th September 2026 · 7:02 AM",
+  ctaLabel: "Wedding Invitation",
+
+  // ---- couple page (page 2) ----
+  tamilHeadline: "திருமண அழைப்பிதழ்",
+
+  // ---- invitation text (page 3) ----
+  // Optional decorative background behind the invitation card.
+  // A sample floral/lantern frame is included at assets/background-frame.png —
+  // replace it, or set to "" to remove.
+  invitationBackground: "assets/background-frame.png",
+  // Use \n for line breaks. Keep it in the family's own words.
+  inviteText: "Together with their families,\nwe joyfully invite you to celebrate\nthe wedding of",
+  blessingText: "Your presence is the greatest gift we could ask for.",
+
+  // ---- wedding event (page 4) ----
+  weddingEventName: "Muhurtham",
+  weddingDate: "13th September 2026, Sunday",
+  weddingTime: "7:02 AM – 8:18 AM",
+  weddingVenue: "Arulmigu Sri Sivavishnu Temple, Chennai",
+  weddingMapLink: "https://maps.app.goo.gl/3g73CCgj1Z9ueQSe7",
+
+  // ---- reception event (page 4) ----
+  receptionEventName: "Reception",
+  receptionDate: "13th September 2026, Sunday",
+  receptionTime: "6:00 PM onwards",
+  receptionVenue: "Chandra Mahal, Velachery Main Road, Pallikaranai, Chennai",
+  receptionMapLink: "https://maps.app.goo.gl/TEdd2HuZK88srgEb6",
+
+  // ---- countdown target ----
+  // Format: YYYY-MM-DDTHH:MM:00+05:30  (24-hour clock; +05:30 = India time)
+  // This single value drives the Days/Hours/Mins/Secs countdown on page 4.
+  countdownTarget: "2026-09-13T07:02:00+05:30",
+
+  // ---- share & QR (page 5) ----
+  // Leave "auto" to use the page's own live URL once deployed.
+  shareUrl: "auto",
+
+  // ---- background music (leave "" to hide the music button entirely) ----
+  musicSrc: "",
+
+  // ---- footer credit ----
+  shopName: "Vivaha Digital",
+  shopUrl: "https://vivahadigital.site",
+
+  // ---- optional accent override (leave null to use house palette) ----
+  accentColor: null
+};
+/* ================================================================
+   DO NOT EDIT BELOW THIS LINE — shared rendering engine
+   ================================================================ */
+
+(function render(cfg){
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  const setSrc = (id, val) => { const el = document.getElementById(id); if (el && val) el.src = val; };
+  const setHref = (id, val) => { const el = document.getElementById(id); if (el && val) el.href = val; };
+
+  document.title = `${cfg.groomName} & ${cfg.brideName} — Wedding Invitation`;
+
+  // ---- cover ----
+  const coverEl = document.getElementById('cover');
+  if (cfg.coverBackground){
+    coverEl.classList.add('has-photo');
+    coverEl.style.backgroundImage =
+      `linear-gradient(180deg, rgba(89,20,32,0.35), rgba(43,26,20,0.75)), url('${cfg.coverBackground}')`;
+  }
+  set('coverDateTime', cfg.coverDateTimeLabel);
+  set('coverGroom', `${cfg.groomName}, ${cfg.groomQualification}`);
+  set('coverBride', `${cfg.brideName}, ${cfg.brideQualification}`);
+  set('ctaButton', cfg.ctaLabel);
+
+  // ---- couple ----
+  set('tamilHeadline', cfg.tamilHeadline);
+  setSrc('groomPhoto', cfg.groomPhoto);
+  setSrc('bridePhoto', cfg.bridePhoto);
+  set('groomHonorific', cfg.groomHonorific);
+  set('groomName', cfg.groomName);
+  set('groomQual', cfg.groomQualification);
+  set('brideHonorific', cfg.brideHonorific);
+  set('brideName', cfg.brideName);
+  set('brideQual', cfg.brideQualification);
+
+  // ---- invitation ----
+  const inviteSection = document.getElementById('invitation');
+  if (cfg.invitationBackground){
+    inviteSection.style.backgroundImage = `url('${cfg.invitationBackground}')`;
+  }
+  set('inviteText', cfg.inviteText);
+  set('groomFullName2', `${cfg.groomName}, ${cfg.groomQualification}`);
+  set('brideFullName2', `${cfg.brideName}, ${cfg.brideQualification}`);
+  set('blessingText', cfg.blessingText);
+
+  // ---- functions ----
+  set('weddingEventName', cfg.weddingEventName);
+  set('weddingDate', cfg.weddingDate);
+  set('weddingTime', cfg.weddingTime);
+  set('weddingVenue', cfg.weddingVenue);
+  setHref('weddingMapLink', cfg.weddingMapLink);
+
+  set('receptionEventName', cfg.receptionEventName);
+  set('receptionDate', cfg.receptionDate);
+  set('receptionTime', cfg.receptionTime);
+  set('receptionVenue', cfg.receptionVenue);
+  setHref('receptionMapLink', cfg.receptionMapLink);
+
+  set('footerNames', `${cfg.groomName} & ${cfg.brideName}`);
+  setHref('shopLink', cfg.shopUrl);
+  set('shopLink', cfg.shopName);
+
+  if (cfg.accentColor){
+    document.documentElement.style.setProperty('--maroon', cfg.accentColor);
+    document.documentElement.style.setProperty('--maroon-deep', cfg.accentColor);
+  }
+
+  // ---- toran motif ----
+  document.querySelectorAll('.toran-leaves').forEach(group => {
+    let leaves = '';
+    for (let x = 14; x < 560; x += 28){
+      const drop = (x % 56 === 14) ? 14 : 8;
+      leaves += `<path d="M${x} 4 Q${x-6} ${8+drop} ${x} ${14+drop} Q${x+6} ${8+drop} ${x} 4 Z" fill="${x % 56 === 14 ? '#7A1F2B' : '#2F4F3E'}" opacity="0.85"/>`;
+    }
+    group.innerHTML = leaves;
+  });
+
+  // ---- share + QR ----
+  const shareUrl = (cfg.shareUrl === 'auto') ? window.location.href : cfg.shareUrl;
+  const shareBtn = document.getElementById('shareBtn');
+  shareBtn.href = `https://wa.me/?text=${encodeURIComponent(
+    `You're invited! ${cfg.groomName} weds ${cfg.brideName} — ${shareUrl}`
+  )}`;
+  document.getElementById('qrImage').src =
+    `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data=${encodeURIComponent(shareUrl)}`;
+
+  // ---- music ----
+  const musicBtn = document.getElementById('musicBtn');
+  const iconOn = document.getElementById('musicIconOn');
+  const iconOff = document.getElementById('musicIconOff');
+  const audio = document.getElementById('bgMusic');
+  if (!cfg.musicSrc){
+    musicBtn.style.display = 'none';
+  } else {
+    audio.src = cfg.musicSrc;
+    let playing = false;
+    musicBtn.addEventListener('click', () => {
+      if (!playing){ audio.play().catch(()=>{}); iconOn.style.display='block'; iconOff.style.display='none'; musicBtn.classList.add('playing'); }
+      else { audio.pause(); iconOn.style.display='none'; iconOff.style.display='block'; musicBtn.classList.remove('playing'); }
+      playing = !playing;
+    });
+  }
+
+  // ---- countdown ----
+  const target = new Date(cfg.countdownTarget).getTime();
+  function tick(){
+    const now = Date.now();
+    let diff = Math.max(0, target - now);
+    const day = 24*60*60*1000, hr = 60*60*1000, min = 60*1000;
+    const days = Math.floor(diff/day); diff -= days*day;
+    const hours = Math.floor(diff/hr); diff -= hours*hr;
+    const mins = Math.floor(diff/min); diff -= mins*min;
+    const secs = Math.floor(diff/1000);
+    const pad = n => String(n).padStart(2,'0');
+    document.getElementById('cdDays').textContent = pad(days);
+    document.getElementById('cdHours').textContent = pad(hours);
+    document.getElementById('cdMinutes').textContent = pad(mins);
+    document.getElementById('cdSeconds').textContent = pad(secs);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- scroll reveal ----
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+})(CONFIG);
+</script>
+</body>
+</html>
